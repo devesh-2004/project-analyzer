@@ -26,6 +26,7 @@ export function errorHandler(err, _req, res, _next) {
 
   if (
     err?.message === "MONGODB_URI is not configured" ||
+    err?.name === "MongoParseError" ||
     err?.name === "MongooseServerSelectionError" ||
     err?.name === "MongoNetworkError" ||
     err?.name === "MongoServerSelectionError" ||

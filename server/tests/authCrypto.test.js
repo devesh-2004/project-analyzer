@@ -142,6 +142,20 @@ describe("AES-256-GCM crypto, JWT tokens, password hashing, and requireAuth midd
     expect(payload.error).not.toContain("secret");
     expect(payload.error).not.toContain("mongodb+srv://");
 
+    const parseRes = {
+      status: vi.fn(() => ({ json: jsonMock })),
+    };
+    errorHandler(
+      Object.assign(
+        new Error('Invalid scheme, expected connection string to start with "mongodb://"'),
+        { name: "MongoParseError" }
+      ),
+      {},
+      parseRes,
+      vi.fn()
+    );
+    expect(parseRes.status).toHaveBeenCalledWith(503);
+
     errSpy.mockRestore();
   });
 });
